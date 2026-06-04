@@ -1,0 +1,20 @@
+idf_component_register(
+    SRC_DIRS
+        "."
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        BSP
+        esp_wifi
+        esp_event
+        esp_netif
+        nvs_flash
+        esp_websocket_client
+        esp_http_client
+        esp-sr
+        esp-tls
+        driver
+        esp_timer
+        esp_partition
+        json
+    )

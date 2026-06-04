@@ -1,0 +1,21 @@
+# ESP-IDF 构建产物 / 下载的依赖(克隆后 idf.py 自动生成)
+firmware/build/
+firmware/managed_components/
+firmware/dependencies.lock
+firmware/sdkconfig.old
+sdkconfig.old
+
+# Python 缓存 / 打包产物
+**/__pycache__/
+configurator/build/
+configurator/dist/
+configurator/*.spec
+
+# 私密 / 运行时数据(含密钥, 不要上传)
+firmware/sd_card/deskpet.json
+firmware/sd_card/clockbg.bin
+firmware/sd_card/memory.json
+firmware/sd_card/reminders.json
+
+# 日志
+*.log

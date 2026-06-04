@@ -36,6 +36,7 @@ static void set_defaults(deskpet_cfg_t *c) {
     strcpy(c->tts_resource, "volc.service_type.10029");
     strcpy(c->wake_word, "nihaoxiaozhi");
     strcpy(c->reply_style, "2~4句、口语化、有想法和小幽默，自然别啰嗦");
+    c->mem_rounds = 4;
     strcpy(c->eye_color, "07FF");
     c->sample_rate = 16000;
     c->spk_vol = 24;
@@ -89,6 +90,7 @@ int cfg_load_from_sd(deskpet_cfg_t *cfg) {
     get_str(root, "persona", cfg->persona, sizeof(cfg->persona));
     get_str(root, "reply_style", cfg->reply_style, sizeof(cfg->reply_style));
     get_str(root, "eye_color", cfg->eye_color, sizeof(cfg->eye_color));
+    cfg->mem_rounds    = get_int(root, "mem_rounds", cfg->mem_rounds);
     cfg->sample_rate   = get_int(root, "sample_rate", cfg->sample_rate);
     cfg->spk_vol       = get_int(root, "spk_vol", cfg->spk_vol);
     cfg->mic_gain      = get_int(root, "mic_gain", cfg->mic_gain);
@@ -123,6 +125,7 @@ int cfg_save_to_sd(const deskpet_cfg_t *cfg) {
     cJSON_AddStringToObject(r, "tts_resource", cfg->tts_resource);
     cJSON_AddStringToObject(r, "persona", cfg->persona);
     cJSON_AddStringToObject(r, "reply_style", cfg->reply_style);
+    cJSON_AddNumberToObject(r, "mem_rounds", cfg->mem_rounds);
     cJSON_AddNumberToObject(r, "sample_rate", cfg->sample_rate);
     cJSON_AddNumberToObject(r, "spk_vol", cfg->spk_vol);
     cJSON_AddNumberToObject(r, "mic_gain", cfg->mic_gain);

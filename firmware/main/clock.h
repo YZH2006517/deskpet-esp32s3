@@ -20,4 +20,7 @@ bool clock_take_due(char *msg, size_t n);
 /* 填充待办列表(中文内容+倒计时/定时),返回条数。out 每行 64 字节 */
 int  clock_get_agenda(char out[][64], int max);
 
+int  clock_count(void);            /* 当前激活提醒条数 */
+int  clock_delete_index(int n);    /* 删除按显示顺序第 n 条(0基)。0=成功 */
+
 #endif

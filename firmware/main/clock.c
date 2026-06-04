@@ -142,6 +142,26 @@ int clock_get_agenda(char out[][64], int max) {
     return n;
 }
 
+int clock_count(void) {
+    int c = 0;
+    xSemaphoreTake(s_mtx, portMAX_DELAY);
+    for (int i = 0; i < MAXR; i++) if (s_rem[i].active) c++;
+    xSemaphoreGive(s_mtx);
+    return c;
+}
+
+int clock_delete_index(int n) {
+    int ret = -1, c = 0;
+    xSemaphoreTake(s_mtx, portMAX_DELAY);
+    for (int i = 0; i < MAXR; i++) {
+        if (!s_rem[i].active) continue;
+        if (c == n) { s_rem[i].active = false; reminders_save_locked(); ret = 0; break; }
+        c++;
+    }
+    xSemaphoreGive(s_mtx);
+    return ret;
+}
+
 static void push_due(const char *msg) {
     int nh = (s_due_head + 1) % 4;
     if (nh == s_due_tail) return;   /* 满了丢弃 */

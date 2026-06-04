@@ -11,6 +11,7 @@
   "tts_resource": "volc.service_type.10029",
   "persona": "",
   "reply_style": "2~4句、口语化、有想法和小幽默，自然别啰嗦",
+  "mem_rounds": 4,
   "sample_rate": 16000,
   "spk_vol": 24,
   "mic_gain": 8,

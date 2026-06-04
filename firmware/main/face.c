@@ -20,7 +20,7 @@
 #include "clockfont.h"
 
 #define BG    0x0000
-#define BAND  32
+#define BAND  16          /* LCD 分带高度(越小越省内部DMA内存, 给TLS留余量) */
 
 extern uint8_t refresh_done_flag;       /* spilcd 传输完成标志 */
 
@@ -33,6 +33,7 @@ static int  s_mode = 0;                 /* 0=眼睛 1=大时钟 2=待办/提醒 
 static int  s_hh = -1, s_mm = 0, s_ss = 0;
 static char s_date[16] = "";
 static char s_status[24] = "";          /* 左上角状态栏文字(空=不显示) */
+static int  s_agenda_sel = 0;           /* 待办页当前选中项 */
 static const uint16_t *s_clockbg = NULL; /* 时钟页背景图(可选) */
 /* 原版 RoboEyes 动作动画: 0=无 1=laugh(上下弹) 2=confused(左右晃) 3=talk(说话轻晃) */
 static volatile int s_efx = 0;
@@ -360,9 +361,20 @@ static void draw_agenda_screen(void) {
     if (n == 0) {
         const char *e = "暂无提醒";
         draw_text_fb((W - text_w(e, 16)) / 2, H / 2 - 8, e, 16, rgb565(150, 180, 215));
+        s_agenda_sel = 0;
     } else {
-        for (int i = 0; i < n; i++)
-            draw_text_fb(14, 40 + i * 22, lines[i], 16, rgb565(210, 222, 240));
+        if (s_agenda_sel >= n) s_agenda_sel = n - 1;
+        if (s_agenda_sel < 0) s_agenda_sel = 0;
+        for (int i = 0; i < n; i++) {
+            int y = 40 + i * 22;
+            if (i == s_agenda_sel) {                 /* 选中行高亮 */
+                fillr(8, y - 2, W - 16, 20, sw(rgb565(0, 120, 150)));
+                draw_text_fb(14, y, lines[i], 16, rgb565(255, 255, 255));
+            } else {
+                draw_text_fb(14, y, lines[i], 16, rgb565(200, 215, 235));
+            }
+        }
+        draw_text_fb(10, H - 18, "KEY2选择  KEY3删除", 14, rgb565(130, 160, 190));
     }
 }
 
@@ -449,8 +461,16 @@ void face_set_time(int hh, int mm, int ss, const char *date) {
     if (changed) g.dirty = true;
     pmm = mm; pss = ss;
 }
-void face_set_mode(int mode) { s_mode = mode; g.dirty = true; }
+void face_set_mode(int mode) { s_mode = mode; if (mode == 2) s_agenda_sel = 0; g.dirty = true; }
 int  face_get_mode(void) { return s_mode; }
+void face_agenda_move(int delta) {
+    int n = clock_count();
+    if (n <= 0) { s_agenda_sel = 0; g.dirty = true; return; }
+    s_agenda_sel = ((s_agenda_sel + delta) % n + n) % n;   /* 循环 */
+    g.dirty = true;
+}
+int  face_agenda_sel(void) { return s_agenda_sel; }
+void face_refresh(void) { g.dirty = true; }
 void face_set_status(const char *s) {
     if (!s) s = "";
     if (strncmp(s_status, s, sizeof(s_status)) != 0) {

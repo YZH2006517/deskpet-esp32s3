@@ -199,6 +199,7 @@ void app_main(void) {
     ESP_LOGI(TAG, "采样率    : %d", g_cfg.sample_rate);
     ESP_LOGI(TAG, "人格      : %s", g_cfg.persona[0] ? g_cfg.persona : "(默认)");
 
+    mem_set_max(g_cfg.mem_rounds * 2);   /* 记忆轮数(每轮2条) */
     mem_load();   /* 从 SD 载入多轮记忆 */
     /* 时钟页自定义背景图(SD 上 clockbg.bin, 320x240 RGB565) */
     {
@@ -305,6 +306,15 @@ void app_main(void) {
             else             face_set_mode(face_get_mode() == 1 ? 0 : 1);  /* 单击:时钟<->眼睛 */
             k1_cnt = 0;
         }
+
+        /* 待办页: KEY2 选择下一条, KEY3 删除选中条 */
+        static int k2prev = 1, k3prev = 1;
+        int k2 = xl9555_pin_read(KEY2_IO), k3 = xl9555_pin_read(KEY3_IO);
+        if (face_get_mode() == 2) {
+            if (k2 == 0 && k2prev == 1) face_agenda_move(1);
+            if (k3 == 0 && k3prev == 1) { clock_delete_index(face_agenda_sel()); face_agenda_move(0); face_refresh(); }
+        }
+        k2prev = k2; k3prev = k3;
 
         bool trig = (gpio_get_level(BOOT_GPIO) == 0);
         if (!trig && wake_ok) trig = wake_listen_step();

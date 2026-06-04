@@ -41,6 +41,9 @@ void face_fb_push(void);
 void face_set_time(int hh, int mm, int ss, const char *date); /* 更新时间(角标/大表盘共用) */
 void face_set_mode(int mode);                /* 0=眼睛 1=大时钟 2=待办/提醒倒计时 */
 int  face_get_mode(void);
+void face_agenda_move(int delta);            /* 待办页移动选中项(0=仅夹紧重画) */
+int  face_agenda_sel(void);                  /* 当前选中的待办序号 */
+void face_refresh(void);                     /* 强制重画一帧 */
 void face_set_status(const char *s);         /* 左上角状态栏文字(空串=隐藏) */
 void face_set_clockbg(const uint16_t *img);   /* 时钟页背景图(320x240 RGB565,已字节交换;NULL=渐变) */
 void face_set_talking(bool on);               /* 说话时开嘴巴动画 */

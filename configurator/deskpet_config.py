@@ -18,6 +18,7 @@ DEFAULTS = {
     "speaker": "zh_female_wanwanxiaohe_moon_bigtts",
     "tts_resource": "volc.service_type.10029",
     "persona": "", "reply_style": "2~4句、口语化、有想法和小幽默，自然别啰嗦",
+    "mem_rounds": 4,
     "wake_word": "nihaoxiaozhi",
     "sample_rate": 16000, "spk_vol": 24, "mic_gain": 8, "wake_enable": True,
     "vad_trail_ms": 700, "vad_max_ms": 10000, "vad_giveup_ms": 3000,
@@ -236,6 +237,7 @@ class App:
                          "2.0还需在火山开通'语音合成2.0字符版'计费商品,否则没声音。")
         self._text(f2, "人格(留空=默认豆豆)", "persona")
         self._combo(f2, "回复风格", "reply_style", STYLES)
+        self._scale(f2, "记忆轮数(每轮一问一答)", "mem_rounds", 1, 12)
 
         # 音频
         f3 = ttk.LabelFrame(body, text="音频"); f3.pack(fill="x", pady=4)

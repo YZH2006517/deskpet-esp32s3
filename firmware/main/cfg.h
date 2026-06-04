@@ -22,6 +22,7 @@ typedef struct {
     char tts_resource[48];     /* TTS X-Api-Resource-Id(不同音色家族不同) */
     char persona[512];         /* 人格 */
     char reply_style[256];     /* 回复风格(拼在人格后) */
+    int  mem_rounds;           /* 记忆轮数(每轮=一问一答) */
     int  sample_rate;          /* 音频采样率(唤醒需16000) */
     /* 音频 */
     int  spk_vol;              /* 喇叭音量 0~33 */
